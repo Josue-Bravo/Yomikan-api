@@ -21,7 +21,6 @@ export class UserController {
     }
 
     @UseGuards(JwtAuthGuard, RolesGuard)
-    @Roles(Role.ADMIN, Role.USER)
     @Get(":id")
     findOne(@Param("id", ParseIntPipe) id: number) {
         return this.userService.findOne(id)
